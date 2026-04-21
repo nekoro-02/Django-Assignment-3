@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - SecureApp{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold text-success mb-3">Authentication Successful!</h1>
+        <p class="col-md-8 mx-auto fs-4 text-secondary">
+            Welcome to your secure dashboard, <strong>{{ user.username }}</strong>! 
+            You have successfully logged in using Django's built-in authentication system.
+        </p>
+        <hr class="my-4 w-50 mx-auto">
+        <p>This page is protected and can only be viewed by authenticated users.</p>
+        
+        <div class="mt-4">
+            <a href="#" class="btn btn-primary btn-lg px-4 me-2">Go to Profile</a>
+            <form action="{% url 'logout' %}" method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-lg px-4">Logout</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row align-items-md-stretch mt-4 gy-4">
+    <div class="col-md-6">
+        <div class="h-100 p-5 text-white bg-dark rounded-3 shadow">
+            <h2><i class="bi bi-shield-check"></i> Secure by Default</h2>
+            <p>Django's authentication system handles user accounts, groups, permissions, and cookie-based sessions natively so you don't have to build it from scratch.</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="h-100 p-5 bg-light border rounded-3 shadow-sm">
+            <h2 class="text-primary"><i class="bi bi-bootstrap"></i> Bootstrap 5 Ready</h2>
+            <p>This entire layout is styled using Bootstrap 5 utility classes and components, making it responsive and mobile-first straight out of the box.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
